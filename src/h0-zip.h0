@@ -1,0 +1,44 @@
+>+1347aghqw
+# h0-zip: Bandizip-grade standalone native ZIP archiver & extractor (pure H0).
+# Build: h0 build src/h0-zip.h0 --with src/zip-deflate.h0 --with src/zip-core.h0 --with src/mkdir-win.h0 -o h0-zip.exe
+# Usage: h0-zip <a|x|l|t|p|d|u> [options] <archive.zip> [files...]
+
+0 aM64 b:a4	1a ?O!bGb-수	1( Y:zip_usage	0 .2 ) c:m0	4096 ?!c.1 d\!c4096 Y:ck	d e1 ?:z_eq	Va0b\b"a" e:cmd_add	c ?:z_eq	Va0b\b"x" e:cmd_extract	c ?:z_eq	Va0b\b"l" e:cmd_list	c ?:z_eq	Va0b\b"t" e:cmd_test	c ?:z_eq	Va0b\b"p" e:cmd_pipe	c ?:z_eq	Va0b\b"d" e:cmd_delete	c ?:z_eq	Va0b\b"u" e:cmd_update	c ?Ee1 Y:zip_usage	0 Y:m1	c4096 e
+
+1-zip_usage Y:wr	\b"h0-zip — Bandizip-grade standalone native ZIP archiver (pure H0)\n" Y:wr	\b"usage:\n" Y:wr	\b"  h0-zip a [-0] <archive.zip> <file|dir>...    Create archive (recursive)\n" Y:wr	\b"  h0-zip x [-o DIR] [--smart] <archive.zip>    Extract (Zip-Slip safe, auto-folder)\n" Y:wr	\b"  h0-zip l [--json] <archive.zip>              List entries (ratios, CRC-32)\n" Y:wr	\b"  h0-zip t <archive.zip>                       Test DEFLATE + CRC-32 integrity\n" Y:wr	\b"  h0-zip p <archive.zip> <entry>               Print entry bytes to stdout\n" Y:wr	\b"  h0-zip d <archive.zip> <entry>               Delete entry (lossless rebuild)\n" Y:wr	\b"  h0-zip u [-0] <archive.zip> <file>...        Update/append entries\n" Y:fl 2
+
+# Strip leading ./ or .\ and trailing / or \ from path a into buf b, returning length.
+2-z_strip_path'a"b c0 dZa WA<cdOEBac47EBac92 +c1 ?AA<+c1dEBac46OEBa+c1	47EBa+c1	92 +c2 WA>dcOEBa-d1	47EBa-d1	92 -d1 e-dc ?>eZb eZb @e XbfBa+cf e
+
+# Join directory a and child b with '/' into buffer c, returning joined length or Max.
+3-z_join_path'ab"c ?G++ZaZb1Zc.수 dM4096 @Za XdeBae eZa ?AeADBa-Za1	47DBa-Za1	92( Xde47 +e1 ) @Zb Xd+efBbf f+eZb ?GfZc.수 @f XcgBdg f
+
+# Recursively add file or directory path a (archive name b) into ZIP writer c with force_store d.
+4-z_add_recursive'ab"c e:file_path_kind	a ?Ee1( f:z_read_file	a ?!f.1 g\!f16 h\B8g0 i\B8g8 j\!hi k:zip_write_entry	bjcd Y:m1	h+i1 Y:m1	f16 .k ) ?De2.1 f:m0	4160 g:m0	1033 ?O!f!g( ?f Y:m1	f4160 ?g Y:m1	g1033 .1 ) h\!f4160 "h0 i\!g1033 "i0 j:f4	ah ?Ej수( Y:m1	f4160 Y:m1	g1033 .1 ) k0 W1( l:f5	hi ?El수( k1 ' ) ?!l' mM4096 n:z_join_path	aVi1+l1m ?En수( k1 ' ) oM4096 p:z_join_path	bVi1+l1o ?Ep수( k1 ' ) q:z_add_recursive	Vm0nVo0pcd ?q( k1 ' ) ) Y:f6	h Y:m1	f4160 Y:m1	g1033 k
+
+# Command: a [-0] <archive.zip> <file|dir>...
+1-cmd_add b0 cM256 d0 e2 fM64 Y:zip_writer_init	fa g0 W<e64( hM256 i:a4	eh ?OEi-수	1Ei수' ?:z_eq	Vh0i\b"-0"( b1 +e1 ` ) ?A>i1AEBh0	45L-Bh1	48	9( ?EBh1	48 b1 +e1 ` ) ?!d( Y:b2	Vh0ic di +e1 ` ) jM256 k:z_strip_path	Vh0ij l:z_add_recursive	Vh0iVj0kfb ?l( g1 ' ) +e1 ) ?O!dg( Y:zip_writer_free	f .2 ) h:zip_finish_file	Vc0df Y:zip_writer_free	f ?h.1 0
+
+# Compute archive stem (strip directory and .zip suffix) from path a into buf b, returning length.
+2-z_arch_stem'a"b c0 d0 W<dZa( eBad ?OEe47Ee92 c+d1 +d1 ) eZa ?A>-ec4:z_eq	Va-e4e\b".zip" -e4 f-ec ?O!f>fZb.0 @f XbgBa+cg f
+
+# Extract single entry b (64B) from archive a using crc table c, output dir d, optional filter e. Returns 0 or 1.
+5-z_extract_one'abcde f\B8b0 g\B8b8 ?!:zip_safe_path	Vaf+fg( Y:wr	\b"security error: unsafe zip path rejected\n" Y:fl .1 ) ?A>Ze0!:z_eq	Vaf+fge.0 hM4096 i:z_join_path	dVaf+fgh ?Ei수.1 ?EBa+-fg1	47( Y:zip_mkdir_all	Vh0i .0 ) Y:zip_mkdir_p	Vh0i j:zip_decode_entry	abc ?!j( Y:wr	\b"error: corrupt or CRC-32 mismatch\n" Y:fl .1 ) k\!j16 l\B8k0 m\B8k8 n\!lm o:z_write_file	Vh0in Y:m1	l\imm1 Y:m1	j16 o
+
+# Command: x [-o DIR] [--smart] <archive.zip> [filter...]
+1-cmd_extract bM256 c0 d0 eM256 f0 gM256 h0 i2 W<i64( jM256 k:a4	ij ?OEk-수	1Ek수' ?:z_eq	Vj0k\b"-o"( +i1 k:a4	ib ?O!kOGk-수	1	0.2 ck +i1 ` ) ?:z_eq	Vj0k\b"--smart"( d1 +i1 ` ) ?!f( Y:b2	Vj0ke fk +i1 ` ) ?!h( Y:b2	Vj0kg hk +i1 ` ) +i1 ) ?!f.2 j:z_read_file	Ve0f ?!j.1 k\!j16 l\B8k0 m\B8k8 n\!lm oM32 p:zip_parse_cd	no ?p( Y:m1	l+m1 Y:m1	j16 .1 ) qM512 r0 ?c( @c XqsBbs rc ) ?d( s:zip_smart_needs_wrap	no ?s( tM256 u:z_arch_stem	Ve0ft ?u( vM512 w:z_join_path	Vq0rVt0uv ?Dw수( @w XqxBvx rw ) ) ) ) ?r Y:zip_mkdir_all	Vq0r s\B8o0 t\B8o8 u\!a4096 v0 w0 W<wt( x\!+s*w64	64 y:z_extract_one	nxuVq0rVg0h ?y( v1 ' ) +w1 ) Y:m1	s*\itt1	64 Y:m1	l+m1 Y:m1	j16 v
+
+# Command: l [--json] <archive.zip>
+1-cmd_list b0 cM256 d0 e2 W<e32( fM256 g:a4	ef ?OEg-수	1Eg수' ?:z_eq	Vf0g\b"--json"( b1 +e1 ` ) ?!d( Y:b2	Vf0gc dg +e1 ` ) +e1 ) ?!d.2 f:z_read_file	Vc0d ?!f.1 g\!f16 h\B8g0 i\B8g8 j\!hi kM32 l:zip_parse_cd	jk ?l( Y:m1	h+i1 Y:m1	f16 .1 ) m\B8k0 n\B8k8 ?b Y:wr	\b"[" ?!b Y:wr	\b"METHOD  UNCOMP      COMP  RATIO  CRC32     NAME\n" o0 W<on( p\!+m*o64	64 q\B8p0 r\B8p8 s\B8p16 t\B8p24 u\B8p32 v\B8p40 w0 ?v( ?Luv w/*-vu100v ) xM24 ?b( ?o Y:wr	\b"," Y:wr	\b"{\"name\":" Y:z_emit_json_str	Vjq+qr Y:wr	\b",\"method\":" y:z_fmt_u64	xs Y:wr	Vx0y Y:wr	\b",\"size\":" y:z_fmt_u64	xv Y:wr	Vx0y Y:wr	\b",\"compressed\":" y:z_fmt_u64	xu Y:wr	Vx0y Y:wr	\b",\"crc32\":\"" Y:z_print_hex8	t Y:wr	\b"\"}" ) ?!b( ?Es0 Y:wr	\b"STORE   " ?Es8 Y:wr	\b"DEFLATE " ?A!Es0!Es8 Y:wr	\b"OTHER   " y:z_fmt_u64	xv Y:wr	Vx0y Y:wr	\b"\t" y:z_fmt_u64	xu Y:wr	Vx0y Y:wr	\b"\t" y:z_fmt_u64	xw Y:wr	Vx0y Y:wr	\b"%\t" Y:z_print_hex8	t Y:wr	\b"  " Y:wr	Vjq+qr Y:wr	\b"\n" ) +o1 ) ?b Y:wr	\b"]\n" Y:fl Y:m1	m*\inn1	64 Y:m1	h+i1 Y:m1	f16 0
+
+# Command: t <archive.zip> — test full DEFLATE + CRC-32 integrity of all entries in memory
+1-cmd_test bM256 c:a4	2b ?O!cOEc-수	1Ec수.2 d:z_read_file	Vb0c ?!d.1 e\!d16 f\B8e0 g\B8e8 h\!fg iM32 j:zip_parse_cd	hi ?j( Y:m1	f+g1 Y:m1	d16 .1 ) k\B8i0 l\B8i8 m\!a4096 n0 o0 W<ol( p\!+k*o64	64 q:zip_decode_entry	hpm ?!q( Y:wr	\b"FAIL: " Y:wr	Vh\B8p0+\B8p0\B8p8 Y:wr	\b"\n" Y:fl n1 ' ) r\!q16 s\B8r0 t\B8r8 Y:m1	s\itt1 Y:m1	q16 +o1 ) ?!n( Y:wr	\b"OK (" pM24 q:z_fmt_u64	pl Y:wr	Vp0q Y:wr	\b" entries verified, CRC-32 passed)\n" Y:fl ) Y:m1	k*\ill1	64 Y:m1	f+g1 Y:m1	d16 n
+
+# Command: p <archive.zip> <entry> — pipe entry bytes to stdout
+1-cmd_pipe bM256 c:a4	2b dM256 e:a4	3d ?OO!cOEc-수	1Ec수O!eOEe-수	1Ee수.2 f:z_read_file	Vb0c ?!f.1 g\!f16 h\B8g0 i\B8g8 j\!hi kM32 l:zip_parse_cd	jk ?l( Y:m1	h+i1 Y:m1	f16 .1 ) m\B8k0 n\B8k8 o\!a4096 p1 q0 W<qn( r\!+m*q64	64 ?:z_eq	Vj\B8r0+\B8r0\B8r8Vd0e( s:zip_decode_entry	jro ?!s' t\!s16 u\B8t0 v\B8t8 ?v( w\!uv Y:wr	w Y:fl ) Y:m1	u\ivv1 Y:m1	s16 p0 ' ) +q1 ) Y:m1	m*\inn1	64 Y:m1	h+i1 Y:m1	f16 p
+
+# Command: d <archive.zip> <entry> — delete entry losslessly without recompressing others
+1-cmd_delete bM256 c:a4	2b dM256 e:a4	3d ?OO!cOEc-수	1Ec수O!eOEe-수	1Ee수.2 f:z_read_file	Vb0c ?!f.1 g\!f16 h\B8g0 i\B8g8 j\!hi kM32 l:zip_parse_cd	jk ?l( Y:m1	h+i1 Y:m1	f16 .1 ) m\B8k0 n\B8k8 oM64 Y:zip_writer_init	oa p0 q0 r0 W<rn( s\!+m*r64	64 ?:z_eq	Vj\B8s0+\B8s0\B8s8Vd0e( p1 +r1 ` ) t:zip_write_raw	jso ?t( q1 ' ) +r1 ) ?!p q1 ?!q q:zip_finish_file	Vb0co Y:zip_writer_free	o Y:m1	m*\inn1	64 Y:m1	h+i1 Y:m1	f16 q
+
+# Command: u [-0] <archive.zip> <file>... — update/append entries (lossless copy of untouched entries)
+1-cmd_update b0 cM256 d0 e2 W<e64( fM256 g:a4	ef ?OEg-수	1Eg수' ?:z_eq	Vf0g\b"-0"( b1 +e1 ` ) ?!d( Y:b2	Vf0gc dg +e1 ' ) +e1 ) ?!d.2 f:z_read_file	Vc0d ?!f.1 g\!f16 h\B8g0 i\B8g8 j\!hi kM32 l:zip_parse_cd	jk ?l( Y:m1	h+i1 Y:m1	f16 .1 ) m\B8k0 n\B8k8 oM64 Y:zip_writer_init	oa p0 q0 W<qn( r\!+m*q64	64 s0 te W<t64( uM256 v:a4	tu ?OEv-수	1Ev수' wM256 x:z_strip_path	Vu0vw ?:z_eq	Vj\B8r0+\B8r0\B8r8Vw0x( s1 ' ) +t1 ) ?!s( u:zip_write_raw	jro ?u( p1 ' ) ) +q1 ) ?!p( te W<t64( uM256 v:a4	tu ?OEv-수	1Ev수' wM256 x:z_strip_path	Vu0vw y:z_add_recursive	Vu0vVw0xob ?y( p1 ' ) +t1 ) ) ?!p p:zip_finish_file	Vc0do Y:zip_writer_free	o Y:m1	m*\inn1	64 Y:m1	h+i1 Y:m1	f16 p

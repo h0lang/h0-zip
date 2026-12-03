@@ -1,0 +1,7 @@
+# Linux directory creation via libc mkdir(path, 0755) using native H0 FFI.
+3+_h0_host_dl0'c
+
+1-zip_mkdir'a ?O!Za>Za4095.1 b:file_path_kind	a ?Eb2.0 cM4096 @Za( ?!Bad.1 XcdBad ) XcZa0 d:_h0_host_dl0	0	0\b"libc.so.6\0" ?!d.1 e:_h0_host_dl0	1d\b"mkdir\0" ?!e( Y:_h0_host_dl0	2d\b"" .1 ) f:_h0_host_dl0	4	0c gM128 \Q8g0f \Q8g8	493 h:_h0_host_dl0	3eVg0	128 Y:_h0_host_dl0	2d\b"" ?!h.0 ?E:file_path_kind	a2.0 1
+
+# Recursively create all parent directories for path a (or directory a itself).
+1-zip_mkdir_p'a b0 W<bZa( cBab ?Ec47( ?b Y:zip_mkdir	Va0b ) +b1 ) 0

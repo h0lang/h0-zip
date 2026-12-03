@@ -1,0 +1,5 @@
+# Windows directory creation (CreateDirectoryW via kernel32.dll).
+1-zip_mkdir'a ?O!Za>Za4095.1 b:file_path_kind	a ?Eb2.0 cM*2+Za1 d:u8	ca ?O!dEd수.1 e:w0	\b"k\0e\0r\0n\0e\0l\03\02\0.\0d\0l\0l\0\0\0" ?!e.1 f:w1	e\b"CreateDirectoryW\0" ?!f( Y:w2	e .1 ) g:w4	c hM128 \Q8h0g \Q8h8	0 i&:w3	fh4294967295 Y:w2	e ?i.0 ?E:file_path_kind	a2.0 1
+
+# Recursively create all parent directories for path a (or directory a itself).
+1-zip_mkdir_p'a b0 W<bZa( cBab ?OEc47Ec92( ?b Y:zip_mkdir	Va0b ) +b1 ) 0

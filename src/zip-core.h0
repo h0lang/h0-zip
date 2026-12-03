@@ -1,0 +1,54 @@
+# h0-zip core: PKWARE ZIP 6.3.x parser, writer, Zip-Slip defense, CRC-32 verify, Smart Extract.
+
+2-z_eq'ab ?DZaZb.0 :pb	ab
+
+# Read entire file a into {ptr, len} 16B header (or 0 on error). Max 256 MB.
+1-z_read_file'a b:결	a0 ?Eb수.0 c:옮	b0	2 ?OEc수>c268435456( Y:디	b .0 ) d:옮	b0	0 ?d( Y:디	b .0 ) e:m0	+c1 ?!e( Y:디	b .0 ) f0 W<fc( g-cf ?>g1048576 g1048576 h\!+efg i:닷	bh ?O!i>ig( Y:디	b Y:m1	e+c1 .0 ) +fi ) Y:디	b j:m0	16 ?!j( Y:m1	e+c1 .0 ) k\!j16 \Q8k0e \Q8k8c j
+
+# Write byte view b to file path a (create/truncate). Returns 0 on ok, 1 on error.
+2-z_write_file'ab c:결	a1 ?Ec수.1 d0 W<dZb( e-Zbd ?>e1048576 e1048576 f:그	cVbd+de ?O!f>fe( Y:디	c .1 ) +df ) Y:디	c 0
+
+# Ensure directory a and all its parents exist.
+1-zip_mkdir_all'a Y:zip_mkdir_p	a :zip_mkdir	a
+
+# Zip-Slip security check: returns 1 if archive path a is safe, 0 if malicious.
+1-zip_safe_path'a ?!Za.0 bBa0 ?OEb47Eb92.0 ?A>Za1EBa1	58.0 c0 W<cZa( dBac ?!d.0 ?AEd46A<+c1ZaEBa+c1	46( e0 ?!c e1 ?c( fBa-c1 ?OEf47Ef92 e1 ) f0 ?E+c2Za f1 ?<+c2Za( gBa+c2 ?OEg47Eg92 f1 ) ?Aef.0 ) +c1 ) 1
+
+# Find End of Central Directory (PK\x05\x06) scanning backwards from end of archive a. Returns offset or Max.
+1-zip_find_eocd'a ?<Za22.수 b-Za22 c0 ?>Za65557 c-Za65557 W1( ?E\B4ab101010256( d\B2a+b20 ?E++b22dZa.b ) ?Ebc.수 -b1 ) 수
+
+# Parse Central Directory of archive a into 32B index b (0:entries_ptr, 8:count, 16:cd_off, 24:eocd_off). Returns 0 or 1.
+2-zip_parse_cd'a"b c:zip_find_eocd	a ?Ec수.1 d\B2a+c10 e\B4a+c12 f\B4a+c16 ?O>fc>e-cf.1 g:m0	*\idd1	64 ?!g.1 hf i0 W<id( ?G+h46+fe( Y:m1	g*\idd1	64 .1 ) ?D\B4ah33639248( Y:m1	g*\idd1	64 .1 ) j\B2a+h8 k\B2a+h10 l\B4a+h16 m\B4a+h20 n\B4a+h24 o\B2a+h28 p\B2a+h30 q\B2a+h32 r\B4a+h42 s++++h46opq ?>s+fe( Y:m1	g*\idd1	64 .1 ) t\!+g*i64	64 \Q8t0+h46 \Q8t8o \Q8t16k \Q8t24l \Q8t32m \Q8t40n \Q8t48r \Q8t56j hs +i1 ) \Q8b0g \Q8b8d \Q8b16f \Q8b24c 0
+
+# Decode & CRC-32 verify entry b (64B) from archive a using 4096B CRC table c. Returns {ptr,len} 16B hdr or 0.
+3-zip_decode_entry'abc d\B8b16 e\B8b24 f\B8b32 g\B8b40 h\B8b48 ?G+h30Za.0 ?D\B4ah67324752.0 i\B2a+h26 j\B2a+h28 k++h30+ij ?O>kZa>f-Zak.0 ?>g268435456.0 l:m0	\igg1 ?!l.0 m\!l\igg1 n0 ?Ed0( ?Dfg( Y:m1	l\igg1 .0 ) ?g Y:b2	Vak+kfm ) ?Ed8( ?g( o:z0	Vak+kfm ?Dog( Y:m1	l\igg1 .0 ) ) ) ?A!Ed0!Ed8( Y:m1	l\igg1 .0 ) o:cu	Vm0gc0 ?Doe( Y:m1	l\igg1 .0 ) p:m0	16 ?!p( Y:m1	l\igg1 .0 ) q\!p16 \Q8q0l \Q8q8g p
+
+# Growable buffer append: appends view a into ctx b (ptr at off c, cap at c+8, len at c+16). Returns 0 or 1.
+3-z_buf_append'a"b d\B8b+c16 e+dZa f\B8b+c8 ?Gef( g\i<f4096	4096f W<ge gSg1 h:m0	g ?!h.1 i\B8bc ?d( j\!id k\!hg Y:b2	jk ) ?f Y:m1	if \Q8bch \Q8b+c8g ) g\!+\B8bcdZa Y:b2	ag \Q8b+c16e 0
+
+# Initialize 64B ZIP writer a with 4096B CRC table ptr b.
+2-zip_writer_init"a "a0 \Q8a56b 0
+
+# Free buffers owned by 64B ZIP writer a.
+1-zip_writer_free"a ?\B8a0 Y:m1	\B8a0\B8a8 ?\B8a24 Y:m1	\B8a24\B8a32 0
+
+# Append one file entry (name a, data b, writer c, force_store d) to ZIP writer c. Returns 0 or 1.
+4-zip_write_entry'ab"c e\B8c16 f\!\B8c56	4096 g:cu	bf0 h0 iZb j0 k0 ?A!d>Zb0( l+Zb1024 m:m0	l ?m( n\!ml o:zip_deflate	bn ?<oZb( h8 io jm kl ) ?!h Y:m1	ml ) ) lM30 \Q4l0	67324752 \Q2l4	20 \Q2l6	2048 \Q2l8h \Q2l10	0 \Q2l12	22849 \Q4l14g \Q4l18i \Q4l22Zb \Q2l26Za \Q2l28	0 m:z_buf_append	lc0 n:m0	\iZaZa1 ?!n( ?j Y:m1	jk .1 ) o\!n\iZaZa1 @Za( qBap ?Eq92 q47 Xopq ) ?m( Y:m1	n\iZaZa1 ?j Y:m1	jk .1 ) m:z_buf_append	Vo0Zac0 ?m( Y:m1	n\iZaZa1 ?j Y:m1	jk .1 ) ?j( p\!ji m:z_buf_append	pc0 Y:m1	jk ) ?!j m:z_buf_append	bc0 ?m( Y:m1	n\iZaZa1 .1 ) pM46 \Q4p0	33639248 \Q2p4	20 \Q2p6	20 \Q2p8	2048 \Q2p10h \Q2p12	0 \Q2p14	22849 \Q4p16g \Q4p20i \Q4p24Zb \Q2p28Za \Q2p30	0 \Q2p32	0 \Q2p34	0 \Q2p36	0 \Q4p38	0 \Q4p42e m:z_buf_append	pc24 ?!m m:z_buf_append	Vo0Zac24 Y:m1	n\iZaZa1 ?m.1 \Q8c48+\B8c48	1 0
+
+# Losslessly copy existing entry b (64B) from archive a into ZIP writer c without recompression. Returns 0 or 1.
+3-zip_write_raw'ab"c d\B8c16 e\B8b0 f\B8b8 g\B8b16 h\B8b24 i\B8b32 j\B8b40 k\B8b48 l\B8b56 ?G+k30Za.1 ?D\B4ak67324752.1 m\B2a+k26 n\B2a+k28 o++k30+mn ?O>oZa>i-Zao.1 p&l~8 qM30 \Q4q0	67324752 \Q2q4	20 \Q2q6p \Q2q8g \Q2q10	0 \Q2q12	22849 \Q4q14h \Q4q18i \Q4q22j \Q2q26f \Q2q28	0 r:z_buf_append	qc0 ?!r r:z_buf_append	Vae+efc0 ?!r r:z_buf_append	Vao+oic0 ?r.1 sM46 \Q4s0	33639248 \Q2s4	20 \Q2s6	20 \Q2s8p \Q2s10g \Q2s12	0 \Q2s14	22849 \Q4s16h \Q4s20i \Q4s24j \Q2s28f \Q2s30	0 \Q2s32	0 \Q2s34	0 \Q2s36	0 \Q4s38	0 \Q4s42d r:z_buf_append	sc24 ?!r r:z_buf_append	Vae+efc24 ?r.1 \Q8c48+\B8c48	1 0
+
+# Finalize ZIP writer b (append Central Directory + EOCD) and write to path a. Returns 0 or 1.
+2-zip_finish_file'a"b c\B8b16 d\B8b40 e\B8b48 ?d( f\!\B8b24d g:z_buf_append	fb0 ?g.1 ) fM22 \Q4f0	101010256 \Q2f4	0 \Q2f6	0 \Q2f8e \Q2f10e \Q4f12d \Q4f16c \Q2f20	0 g:z_buf_append	fb0 ?g.1 h\!\B8b0\B8b16 :z_write_file	ah
+
+# Smart Extract check: returns 1 if archive a (index b) should be wrapped in <stem>/, 0 if it already has a single top folder.
+2-zip_smart_needs_wrap'ab c\B8b0 d\B8b8 ?!d.0 e0 f0 g0 h0 W<hd( i\!+c*h64	64 j\B8i0 k\B8i8 l0 W<lk( ?EBa+jl47' +l1 ) ?Elk.1 ?!e( ej fl g1 ) ?e( ?!Efl.1 ?!:z_eq	Vae+efVaj+jl.1 ) +h1 ) !g
+
+# Format unsigned u64 b into decimal ASCII in buffer a (24B), returning length.
+2-z_fmt_u64"a ?!b( Xa0	48 .1 ) cM24 d0 Wb( Xcd+48%b10 b/b10 +d1 ) @d( XaeBc--d1e ) d
+
+# Print 8-hex-digit CRC-32 value a.
+1-z_print_hex8 b\b"0123456789abcdef" cM8 @8( e&Ta*-7d4	15 XcdBbe ) Y:wr	c 0
+
+# Emit JSON-escaped string a.
+1-z_emit_json_str'a Y:wr	\b"\"" @Za( cBab ?Ec34( Y:wr	\b"\\\"" ` ) ?Ec92( Y:wr	\b"\\\\" ` ) ?Ec10( Y:wr	\b"\\n" ` ) ?Ec13( Y:wr	\b"\\r" ` ) ?Ec9( Y:wr	\b"\\t" ` ) Y:wr	Vab+b1 ) Y:wr	\b"\"" 0
